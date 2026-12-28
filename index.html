@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding Invitation</title>
+  <title>Subodh &amp; Vishwas — Wedding Invitation</title>
 
   <!-- Social Media Preview Cards (Open Graph) -->
-  <meta property="og:title" content="Wedding Invitation 💍" />
-  <meta property="og:description" content="We invite you to celebrate our special day with us. Tap to open the invitation, view itinerary, gallery & blessings!" />
-  <meta property="og:image" content="assets/images/hero.jpg" />
+  <meta property="og:title" content="Subodh &amp; Vishwas — Wedding Invitation 💍" />
+  <meta property="og:description" content="Wedding: 14th March 2027 (Nagpur) | Reception: 17th March 2027 (Balasore). Tap to open the invitation, view itinerary, gallery &amp; blessings!" />
+  <meta property="og:image" content="https://siddharth-behera.github.io/wedding-invitation/assets/images/hero.jpg" />
+  <meta property="og:url" content="https://siddharth-behera.github.io/wedding-invitation/" />
   <meta property="og:type" content="website" />
 
   <!-- Google Fonts -->
@@ -19,7 +20,7 @@
   <!-- Custom CSS -->
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="envelope-locked">
 
   <!-- ================= LUXURY ENVELOPE OPENING OVERLAY ================= -->
   <div id="envelopeOverlay" class="envelope-overlay">
@@ -29,8 +30,8 @@
       <div class="envelope-card-bg">
         <div class="card-inner-border">
           <p class="envelope-to">Royal Wedding Invitation</p>
-          <h2 class="envelope-family-text">Subodh & Vishwas</h2>
-          <p class="envelope-sub">Cordially invite you & your family</p>
+          <h2 class="envelope-family-text">Subodh &amp; Vishwas</h2>
+          <p class="envelope-sub">Cordially invite you &amp; your family</p>
         </div>
       </div>
       
@@ -41,7 +42,7 @@
       <div class="envelope-flap" id="envelopeFlap"></div>
 
       <!-- Botanical Wax Seal -->
-      <div class="wax-seal" id="waxSeal" title="Click to Open">
+      <div class="wax-seal" id="waxSeal" title="Click to Open" role="button" tabindex="0" aria-label="Tap to open wedding invitation">
         <img src="assets/images/wax-seal.png" alt="Royal Wax Seal" class="wax-seal-img" />
         <span class="seal-tap-badge">TAP TO OPEN</span>
       </div>
@@ -64,8 +65,22 @@
     <header class="hero-section">
       <div class="hero-overlay"></div>
       <div class="hero-content">
-        <p class="sub-heading">Together with their families</p>
-        <h1 class="couple-names">Subodh & Vishwas</h1>
+        <p class="sub-heading">With the blessings of Ganesha</p>
+
+        <div class="hero-families-grid">
+          <div class="hero-family-card">
+            <h1 class="hero-couple-name">Subodh Shankar Behera</h1>
+            <p class="hero-family-relation">S/O Smt. Srimalini &amp; Shri Santosh Kumar Behera</p>
+          </div>
+
+          <div class="hero-family-divider">&amp;</div>
+
+          <div class="hero-family-card">
+            <h1 class="hero-couple-name">Vishwas Prabodhankar</h1>
+            <p class="hero-family-relation">D/O Smt. Deenbala &amp; Shri Bhimrao Ramchandra Prabodhankar</p>
+          </div>
+        </div>
+
         <p class="invite-tagline">Invite you to celebrate their wedding</p>
         
         <div class="wedding-date-badge">
@@ -114,13 +129,13 @@
           <h3 class="event-name">Mehendi</h3>
           <p class="event-date">Thursday, March 11, 2027</p>
           <p class="event-time">Evening onwards</p>
-          <p class="event-venue">Gangadhar Niwas</p>
+          <p class="event-venue">Gangadhar Niwas, Nagpur</p>
           
           <div class="event-actions">
-            <a href="https://maps.app.goo.gl/6d6udfs4RMSx3cds5" target="_blank" class="action-btn map-btn">
+            <a href="https://maps.app.goo.gl/6d6udfs4RMSx3cds5" target="_blank" rel="noopener noreferrer" class="action-btn map-btn">
               📍 Directions
             </a>
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mehendi+Ceremony&dates=20270311T123000Z/20270311T173000Z&details=Mehendi+ceremony+at+Gangadhar+Niwas&location=Gangadhar+Niwas" target="_blank" class="action-btn cal-btn">
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mehendi+Ceremony&dates=20270311T123000Z/20270311T173000Z&details=Mehendi+ceremony+at+Gangadhar+Niwas&location=Gangadhar+Niwas" target="_blank" rel="noopener noreferrer" class="action-btn cal-btn">
               📅 Remind Me
             </a>
           </div>
@@ -129,16 +144,16 @@
         <!-- Event 2: Haldi & Sangeet -->
         <div class="event-card">
           <div class="event-icon">🌼</div>
-          <h3 class="event-name">Haldi & Sangeet</h3>
+          <h3 class="event-name">Haldi &amp; Sangeet</h3>
           <p class="event-date">Saturday, March 13, 2027</p>
           <p class="event-time">Haldi: Morning | Sangeet: Evening</p>
-          <p class="event-venue">Rama Celebrations</p>
+          <p class="event-venue">Rama Celebrations, Nagpur</p>
           
           <div class="event-actions">
-            <a href="https://maps.app.goo.gl/2i5A58sMPz1Gj22N9" target="_blank" class="action-btn map-btn">
+            <a href="https://maps.app.goo.gl/2i5A58sMPz1Gj22N9" target="_blank" rel="noopener noreferrer" class="action-btn map-btn">
               📍 Directions
             </a>
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Haldi+%26+Sangeet+Ceremony&dates=20270313T043000Z/20270313T173000Z&details=Haldi+and+Sangeet+celebrations+at+Rama+Celebrations&location=Rama+Celebrations" target="_blank" class="action-btn cal-btn">
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Haldi+%26+Sangeet+Ceremony&dates=20270313T043000Z/20270313T173000Z&details=Haldi+and+Sangeet+celebrations+at+Rama+Celebrations&location=Rama+Celebrations" target="_blank" rel="noopener noreferrer" class="action-btn cal-btn">
               📅 Remind Me
             </a>
           </div>
@@ -151,31 +166,32 @@
           <h3 class="event-name">Shadi (Wedding)</h3>
           <p class="event-date">Sunday, March 14, 2027</p>
           <p class="event-time">5:30 PM (Baraat) | 7:00 PM (Muhurat)</p>
-          <p class="event-venue">Rama Celebrations</p>
+          <p class="event-venue">Rama Celebrations, Nagpur</p>
           
           <div class="event-actions">
-            <a href="https://maps.app.goo.gl/2i5A58sMPz1Gj22N9" target="_blank" class="action-btn map-btn">
+            <a href="https://maps.app.goo.gl/2i5A58sMPz1Gj22N9" target="_blank" rel="noopener noreferrer" class="action-btn map-btn">
               📍 Directions
             </a>
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Ceremony&dates=20270314T120000Z/20270314T183000Z&details=The+auspicious+wedding+ceremony+at+Rama+Celebrations&location=Rama+Celebrations" target="_blank" class="action-btn cal-btn">
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Ceremony&dates=20270314T120000Z/20270314T183000Z&details=The+auspicious+wedding+ceremony+at+Rama+Celebrations&location=Rama+Celebrations" target="_blank" rel="noopener noreferrer" class="action-btn cal-btn">
               📅 Remind Me
             </a>
           </div>
         </div>
 
         <!-- Event 4: Reception -->
-        <div class="event-card">
+        <div class="event-card highlight-card">
+          <div class="event-badge">Main Event</div>
           <div class="event-icon">🥂</div>
-          <h3 class="event-name">Reception & Dinner</h3>
+          <h3 class="event-name">Reception &amp; Dinner</h3>
           <p class="event-date">Wednesday, March 17, 2027</p>
           <p class="event-time">7:30 PM onwards</p>
-          <p class="event-venue">Hotel Hari Plaza</p>
+          <p class="event-venue">Hotel Hari Plaza, Balasore</p>
           
           <div class="event-actions">
-            <a href="https://maps.app.goo.gl/yT8cZCFRdD6WiHVH8" target="_blank" class="action-btn map-btn">
+            <a href="https://maps.app.goo.gl/yT8cZCFRdD6WiHVH8" target="_blank" rel="noopener noreferrer" class="action-btn map-btn">
               📍 Directions
             </a>
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Reception&dates=20270317T140000Z/20270317T183000Z&details=Grand+Wedding+Reception+at+Hotel+Hari+Plaza&location=Hotel+Hari+Plaza" target="_blank" class="action-btn cal-btn">
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Reception&dates=20270317T140000Z/20270317T183000Z&details=Grand+Wedding+Reception+at+Hotel+Hari+Plaza&location=Hotel+Hari+Plaza" target="_blank" rel="noopener noreferrer" class="action-btn cal-btn">
               📅 Remind Me
             </a>
           </div>
@@ -197,7 +213,7 @@
           <div class="float-card float-card-1 gallery-item" data-index="0">
             <div class="polaroid-frame">
               <div class="polaroid-img-wrapper">
-                <img src="assets/images/gallery_1.jpg" onerror="this.src='assets/images/hero.jpg'" alt="Memory 1" />
+                <img src="assets/images/gallery_1.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 1" />
               </div>
               <p class="polaroid-caption">A New Beginning 💫</p>
             </div>
@@ -205,7 +221,7 @@
           <div class="float-card float-card-2 gallery-item" data-index="1">
             <div class="polaroid-frame">
               <div class="polaroid-img-wrapper">
-                <img src="assets/images/gallery_2.jpg" onerror="this.src='assets/images/hero.jpg'" alt="Memory 2" />
+                <img src="assets/images/gallery_2.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 2" />
               </div>
               <p class="polaroid-caption">Endless Laughter ✨</p>
             </div>
@@ -213,7 +229,7 @@
           <div class="float-card float-card-3 gallery-item" data-index="2">
             <div class="polaroid-frame">
               <div class="polaroid-img-wrapper">
-                <img src="assets/images/gallery_3.jpg" onerror="this.src='assets/images/hero.jpg'" alt="Memory 3" />
+                <img src="assets/images/gallery_3.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 3" />
               </div>
               <p class="polaroid-caption">Hand in Hand 🤍</p>
             </div>
@@ -221,57 +237,7 @@
           <div class="float-card float-card-4 gallery-item" data-index="3">
             <div class="polaroid-frame">
               <div class="polaroid-img-wrapper">
-                <img src="assets/images/gallery_4.jpg" onerror="this.src='assets/images/hero.jpg'" alt="Memory 4" />
-              </div>
-              <p class="polaroid-caption">Every Moment 🌸</p>
-            </div>
-          </div>
-          <div class="float-card float-card-5 gallery-item" data-index="5">
-            <div class="polaroid-frame">
-              <div class="polaroid-img-wrapper">
-                <img src="assets/images/gallery_5.jpg" onerror="this.src='assets/images/hero.jpg'" alt="Memory 5" />
-              </div>
-              <p class="polaroid-caption">Our Story 📖</p>
-            </div>
-          </div>
-          <div class="float-card float-card-6 gallery-item" data-index="5">
-            <div class="polaroid-frame">
-              <div class="polaroid-img-wrapper">
-                <img src="assets/images/gallery_6.jpg" onerror="this.src='assets/images/hero.jpg'" alt="Memory 6" />
-              </div>
-              <p class="polaroid-caption">Forever & Always 💍</p>
-            </div>
-          </div>
-
-          <!-- Set 2 (Duplicate for Seamless Loop) -->
-          <div class="float-card float-card-1 gallery-item" data-index="0">
-            <div class="polaroid-frame">
-              <div class="polaroid-img-wrapper">
-                <img src="assets/images/gallery_1.jpg" onerror="this.src='assets/images/hero.jpg'" alt="Memory 1" />
-              </div>
-              <p class="polaroid-caption">A New Beginning 💫</p>
-            </div>
-          </div>
-          <div class="float-card float-card-2 gallery-item" data-index="1">
-            <div class="polaroid-frame">
-              <div class="polaroid-img-wrapper">
-                <img src="assets/images/gallery_2.jpg" onerror="this.src='assets/images/hero.jpg'" alt="Memory 2" />
-              </div>
-              <p class="polaroid-caption">Endless Laughter ✨</p>
-            </div>
-          </div>
-          <div class="float-card float-card-3 gallery-item" data-index="2">
-            <div class="polaroid-frame">
-              <div class="polaroid-img-wrapper">
-                <img src="assets/images/gallery_3.jpg" onerror="this.src='assets/images/hero.jpg'" alt="Memory 3" />
-              </div>
-              <p class="polaroid-caption">Hand in Hand 🤍</p>
-            </div>
-          </div>
-          <div class="float-card float-card-4 gallery-item" data-index="3">
-            <div class="polaroid-frame">
-              <div class="polaroid-img-wrapper">
-                <img src="assets/images/gallery_4.jpg" onerror="this.src='assets/images/hero.jpg'" alt="Memory 4" />
+                <img src="assets/images/gallery_4.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 4" />
               </div>
               <p class="polaroid-caption">Every Moment 🌸</p>
             </div>
@@ -279,7 +245,7 @@
           <div class="float-card float-card-5 gallery-item" data-index="4">
             <div class="polaroid-frame">
               <div class="polaroid-img-wrapper">
-                <img src="assets/images/gallery_5.jpg" onerror="this.src='assets/images/hero.jpg'" alt="Memory 5" />
+                <img src="assets/images/gallery_5.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 5" />
               </div>
               <p class="polaroid-caption">Our Story 📖</p>
             </div>
@@ -287,9 +253,91 @@
           <div class="float-card float-card-6 gallery-item" data-index="5">
             <div class="polaroid-frame">
               <div class="polaroid-img-wrapper">
-                <img src="assets/images/gallery_6.jpg" onerror="this.src='assets/images/hero.jpg'" alt="Memory 6" />
+                <img src="assets/images/gallery_6.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 6" />
               </div>
-              <p class="polaroid-caption">Forever & Always 💍</p>
+              <p class="polaroid-caption">Forever &amp; Always 💍</p>
+            </div>
+          </div>
+          <div class="float-card float-card-1 gallery-item" data-index="6">
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper">
+                <img src="assets/images/gallery_7.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 7" />
+              </div>
+              <p class="polaroid-caption">Together Forever ✨</p>
+            </div>
+          </div>
+          <div class="float-card float-card-2 gallery-item" data-index="7">
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper">
+                <img src="assets/images/gallery_8.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 8" />
+              </div>
+              <p class="polaroid-caption">Pure Joy 🤍</p>
+            </div>
+          </div>
+
+          <!-- Set 2 (Duplicate for Seamless Loop) -->
+          <div class="float-card float-card-1 gallery-item" data-index="0">
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper">
+                <img src="assets/images/gallery_1.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 1" />
+              </div>
+              <p class="polaroid-caption">A New Beginning 💫</p>
+            </div>
+          </div>
+          <div class="float-card float-card-2 gallery-item" data-index="1">
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper">
+                <img src="assets/images/gallery_2.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 2" />
+              </div>
+              <p class="polaroid-caption">Endless Laughter ✨</p>
+            </div>
+          </div>
+          <div class="float-card float-card-3 gallery-item" data-index="2">
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper">
+                <img src="assets/images/gallery_3.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 3" />
+              </div>
+              <p class="polaroid-caption">Hand in Hand 🤍</p>
+            </div>
+          </div>
+          <div class="float-card float-card-4 gallery-item" data-index="3">
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper">
+                <img src="assets/images/gallery_4.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 4" />
+              </div>
+              <p class="polaroid-caption">Every Moment 🌸</p>
+            </div>
+          </div>
+          <div class="float-card float-card-5 gallery-item" data-index="4">
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper">
+                <img src="assets/images/gallery_5.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 5" />
+              </div>
+              <p class="polaroid-caption">Our Story 📖</p>
+            </div>
+          </div>
+          <div class="float-card float-card-6 gallery-item" data-index="5">
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper">
+                <img src="assets/images/gallery_6.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 6" />
+              </div>
+              <p class="polaroid-caption">Forever &amp; Always 💍</p>
+            </div>
+          </div>
+          <div class="float-card float-card-1 gallery-item" data-index="6">
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper">
+                <img src="assets/images/gallery_7.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 7" />
+              </div>
+              <p class="polaroid-caption">Together Forever ✨</p>
+            </div>
+          </div>
+          <div class="float-card float-card-2 gallery-item" data-index="7">
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrapper">
+                <img src="assets/images/gallery_8.jpg" loading="lazy" onerror="this.src='assets/images/hero.jpg'" alt="Memory 8" />
+              </div>
+              <p class="polaroid-caption">Pure Joy 🤍</p>
             </div>
           </div>
         </div>
@@ -300,7 +348,7 @@
     <section id="blessings" class="blessings-section">
       <div class="section-header">
         <p class="section-tagline">Shower Your Love</p>
-        <h2 class="section-title">Wishes & Blessings</h2>
+        <h2 class="section-title">Wishes &amp; Blessings</h2>
         <div class="ornament">♦ ❖ ♦</div>
       </div>
 
@@ -370,12 +418,78 @@
         </div>
       </div>
     </section>
+    <!-- ================= RSVP & STAY ARRANGEMENTS ================= -->
+    <section id="rsvp" class="rsvp-section">
+      <div class="section-header">
+        <p class="section-tagline">Kindly Confirm</p>
+        <h2 class="section-title">RSVP &amp; Travel Plans</h2>
+        <div class="ornament">♦ ❖ ♦</div>
+        <p class="rsvp-subtitle">Please let us know when you're arriving so we can arrange your stay comfortably.</p>
+      </div>
+
+      <div class="rsvp-container">
+        <form id="rsvpForm">
+          <div class="form-row-2">
+            <div class="input-group">
+              <label for="rsvpName">Full Name *</label>
+              <input type="text" id="rsvpName" placeholder="Enter your name" required />
+            </div>
+            <div class="input-group">
+              <label for="rsvpPhone">Phone / WhatsApp *</label>
+              <input type="tel" id="rsvpPhone" placeholder="e.g. +91 98765 43210" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="input-group">
+              <label for="rsvpGuests">Number of Guests *</label>
+              <input type="number" id="rsvpGuests" min="1" max="20" value="1" required />
+            </div>
+            <div class="input-group">
+              <label for="rsvpStay">Need Stay Arrangement? *</label>
+              <select id="rsvpStay" required>
+                <option value="Yes">Yes, please arrange stay</option>
+                <option value="No">No, staying locally / self-arranged</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Which Events Will You Attend? *</label>
+            <div class="checkbox-grid">
+              <label class="checkbox-pill"><input type="checkbox" name="rsvpEvents" value="Mehendi (11 Mar, Nagpur)" /> Mehendi (11 Mar)</label>
+              <label class="checkbox-pill"><input type="checkbox" name="rsvpEvents" value="Haldi & Sangeet (13 Mar, Nagpur)" /> Haldi &amp; Sangeet (13 Mar)</label>
+              <label class="checkbox-pill"><input type="checkbox" name="rsvpEvents" value="Wedding (14 Mar, Nagpur)" checked /> Wedding (14 Mar)</label>
+              <label class="checkbox-pill"><input type="checkbox" name="rsvpEvents" value="Reception (17 Mar, Balasore)" /> Reception (17 Mar)</label>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="input-group">
+              <label for="rsvpArrival">Arrival Date</label>
+              <input type="date" id="rsvpArrival" />
+            </div>
+            <div class="input-group">
+              <label for="rsvpDeparture">Departure Date</label>
+              <input type="date" id="rsvpDeparture" />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="rsvpNotes">Travel / Room Notes (Optional)</label>
+            <textarea id="rsvpNotes" rows="2" placeholder="Train/flight time, elderly guests, room preference..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-blessing-btn" id="rsvpSubmitBtn">✅ Confirm RSVP</button>
+        </form>
+      </div>
+    </section>
 
     <!-- ================= FOOTER ================= -->
     <footer class="site-footer">
       <div class="footer-ornament">❖</div>
       <h3 class="footer-hashtag">#SubodhWedsVishwas</h3>
-      <p class="footer-thanks">With Love & Gratitude From Both Families</p>
+      <p class="footer-thanks">With Love &amp; Gratitude From Both Families</p>
       <p class="footer-date">March 14, 2027 • See you there!</p>
     </footer>
 

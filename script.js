@@ -10,50 +10,72 @@ const musicIcon = document.getElementById('musicIcon');
 let isAudioPlaying = false;
 
 function playAudio() {
+  if (!audio) return;
   audio.play().then(() => {
     isAudioPlaying = true;
     musicIcon.innerText = '⏸';
-  }).catch(err => console.log('Audio playback error:', err));
+  }).catch(err => console.log('Audio playback skipped:', err));
 }
 
 function pauseAudio() {
+  if (!audio) return;
   audio.pause();
   isAudioPlaying = false;
   musicIcon.innerText = '🎵';
 }
 
-// Wax Seal Tap Event Handler
-waxSeal.addEventListener('click', () => {
-  playAudio();
+function openEnvelope() {
+  try {
+    playAudio();
+  } catch (e) {
+    console.log('Audio skipped:', e);
+  }
   envelopeWrapper.classList.add('opened');
 
   setTimeout(() => {
     envelopeOverlay.classList.add('hide-envelope');
     mainSite.classList.add('show-site');
+    document.body.classList.remove('envelope-locked');
   }, 1800);
-});
+}
+
+// Wax Seal Tap & Keyboard Event Handlers
+if (waxSeal) {
+  waxSeal.addEventListener('click', openEnvelope);
+  waxSeal.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openEnvelope();
+    }
+  });
+}
 
 // Floating Music Button Toggle
-musicBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  if (isAudioPlaying) {
-    pauseAudio();
-  } else {
-    playAudio();
-  }
-});
+if (musicBtn) {
+  musicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isAudioPlaying) {
+      pauseAudio();
+    } else {
+      playAudio();
+    }
+  });
+}
 
 // --- Countdown Timer ---
-// Target Date: March 14, 2027 at 18:00:00 (6:00 PM IST)
-const targetDate = new Date("Mar 14, 2027 18:00:00").getTime();
+// Target Date: March 14, 2027 at 6:00 PM IST
+const targetDate = new Date("2027-03-14T18:00:00+05:30").getTime();
 
 function updateCountdown() {
   const now = new Date().getTime();
   const diff = targetDate - now;
 
   if (diff <= 0) {
-    document.querySelector('.countdown-container').innerHTML = 
-      "<p style='color: var(--primary-gold); font-size: 1.2rem; font-weight: 600;'>The Celebration Has Begun! 🎉</p>";
+    const container = document.querySelector('.countdown-container');
+    if (container) {
+      container.innerHTML =
+        "<p style='color: var(--primary-gold); font-size: 1.2rem; font-weight: 600;'>The Celebration Has Begun! 🎉</p>";
+    }
     return;
   }
 
@@ -86,13 +108,16 @@ const uniqueImages = [
   'assets/images/gallery_3.jpg',
   'assets/images/gallery_4.jpg',
   'assets/images/gallery_5.jpg',
-  'assets/images/gallery_6.jpg'
+  'assets/images/gallery_6.jpg',
+  'assets/images/gallery_7.jpg',
+  'assets/images/gallery_8.jpg',
+
 ];
 
 function showLightboxImage(index) {
-  currentPhotoIndex = index % uniqueImages.length;
-  lightboxImg.src = uniqueImages[currentPhotoIndex];
+  currentPhotoIndex = (index + uniqueImages.length) % uniqueImages.length;
   lightboxImg.onerror = () => { lightboxImg.src = 'assets/images/hero.jpg'; };
+  lightboxImg.src = uniqueImages[currentPhotoIndex];
   lightboxModal.classList.add('active');
 }
 
@@ -103,51 +128,61 @@ galleryItems.forEach(item => {
   });
 });
 
-lightboxClose.addEventListener('click', () => {
-  lightboxModal.classList.remove('active');
-});
-
-lightboxPrev.addEventListener('click', (e) => {
-  e.stopPropagation();
-  currentPhotoIndex = (currentPhotoIndex - 1 + uniqueImages.length) % uniqueImages.length;
-  lightboxImg.src = uniqueImages[currentPhotoIndex];
-});
-
-lightboxNext.addEventListener('click', (e) => {
-  e.stopPropagation();
-  currentPhotoIndex = (currentPhotoIndex + 1) % uniqueImages.length;
-  lightboxImg.src = uniqueImages[currentPhotoIndex];
-});
-
-lightboxModal.addEventListener('click', (e) => {
-  if (e.target === lightboxModal) {
+if (lightboxClose) {
+  lightboxClose.addEventListener('click', () => {
     lightboxModal.classList.remove('active');
-  }
-});
+  });
+}
+
+if (lightboxPrev) {
+  lightboxPrev.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showLightboxImage(currentPhotoIndex - 1);
+  });
+}
+
+if (lightboxNext) {
+  lightboxNext.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showLightboxImage(currentPhotoIndex + 1);
+  });
+}
+
+if (lightboxModal) {
+  lightboxModal.addEventListener('click', (e) => {
+    if (e.target === lightboxModal) {
+      lightboxModal.classList.remove('active');
+    }
+  });
+}
 
 document.addEventListener('keydown', (e) => {
-  if (!lightboxModal.classList.contains('active')) return;
+  if (!lightboxModal || !lightboxModal.classList.contains('active')) return;
   if (e.key === 'Escape') lightboxModal.classList.remove('active');
-  if (e.key === 'ArrowLeft') lightboxPrev.click();
-  if (e.key === 'ArrowRight') lightboxNext.click();
+  if (e.key === 'ArrowLeft') showLightboxImage(currentPhotoIndex - 1);
+  if (e.key === 'ArrowRight') showLightboxImage(currentPhotoIndex + 1);
 });
 
-// --- Dynamic Human-Controlled Blessings Wall Logic ---
+// --- Shared Blessings Wall (Google Sheets Backend) ---
+const BLESSINGS_API_URL = 'https://script.google.com/macros/s/AKfycbxafVWej0WIH_yBRYXEbKsLTgjF9XNYNY_zh5HTDBNx_Ef84LsXLy4qC05WdOdI5pwtnA/exec';
+
 const blessingsList = document.getElementById('blessingsList');
 const blessingForm = document.getElementById('blessingForm');
 
-function getStoredBlessings() {
-  const saved = localStorage.getItem('wedding_blessings');
-  return saved ? JSON.parse(saved) : [];
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
-function renderBlessings() {
-  const list = getStoredBlessings();
-
-  if (list.length === 0) {
+function renderBlessings(list) {
+  if (!list || list.length === 0) {
     blessingsList.innerHTML = `
       <div class="empty-wall-msg">
-        ✨ Be the first to leave your warm wishes & blessings for the couple!
+        ✨ Be the first to leave your warm wishes &amp; blessings for the couple!
       </div>
     `;
     return;
@@ -167,44 +202,128 @@ function renderBlessings() {
   `).join('');
 }
 
-function escapeHtml(str) {
-  if (!str) return '';
-  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+async function loadBlessings() {
+  if (!blessingsList) return;
+  blessingsList.innerHTML = `<div class="empty-wall-msg">Loading blessings...</div>`;
+
+  try {
+    const res = await fetch(BLESSINGS_API_URL);
+    const data = await res.json();
+    renderBlessings(data);
+  } catch (err) {
+    console.error('Failed to load blessings:', err);
+    blessingsList.innerHTML = `
+      <div class="empty-wall-msg">
+        Unable to load blessings right now. Please try again shortly.
+      </div>
+    `;
+  }
 }
 
-blessingForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const nameInput = document.getElementById('guestName');
-  const locationInput = document.getElementById('guestLocation');
-  const relationInput = document.getElementById('guestRelation');
-  const messageInput = document.getElementById('guestMessage');
+if (blessingForm) {
+  blessingForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nameInput = document.getElementById('guestName');
+    const locationInput = document.getElementById('guestLocation');
+    const relationInput = document.getElementById('guestRelation');
+    const messageInput = document.getElementById('guestMessage');
+    const btn = document.querySelector('.submit-blessing-btn');
 
-  const newBlessing = {
-    name: nameInput.value.trim(),
-    location: locationInput.value.trim(),
-    relation: relationInput.value,
-    message: messageInput.value.trim(),
-    timestamp: new Date().toISOString()
-  };
+    const newBlessing = {
+      name: nameInput.value.trim(),
+      location: locationInput.value.trim(),
+      relation: relationInput.value,
+      message: messageInput.value.trim()
+    };
 
-  if (!newBlessing.name || !newBlessing.message) return;
+    if (!newBlessing.name || !newBlessing.message) return;
 
-  const currentList = getStoredBlessings();
-  currentList.unshift(newBlessing);
-  localStorage.setItem('wedding_blessings', JSON.stringify(currentList));
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = 'Posting...';
+    }
 
-  renderBlessings();
+    try {
+      await fetch(BLESSINGS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(newBlessing)
+      });
 
-  nameInput.value = '';
-  locationInput.value = '';
-  messageInput.value = '';
+      nameInput.value = '';
+      locationInput.value = '';
+      messageInput.value = '';
 
-  const btn = document.querySelector('.submit-blessing-btn');
-  btn.innerText = '✅ Blessing Posted!';
-  setTimeout(() => {
-    btn.innerText = '✨ Post Blessing on Wall';
-  }, 2000);
-});
+      if (btn) btn.innerText = '✅ Blessing Posted!';
+      await loadBlessings();
+    } catch (err) {
+      console.error('Failed to post blessing:', err);
+      if (btn) btn.innerText = '⚠️ Error — Try Again';
+    } finally {
+      setTimeout(() => {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = '✨ Post Blessing on Wall';
+        }
+      }, 2000);
+    }
+  });
+}
 
-// Initial Wall Render
-renderBlessings();
+// Initial Wall Load
+loadBlessings();
+
+// --- RSVP Form Submission (Google Sheets: RSVPs tab) ---
+const rsvpForm = document.getElementById('rsvpForm');
+
+if (rsvpForm) {
+  rsvpForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('rsvpSubmitBtn');
+    const checkedEvents = Array.from(document.querySelectorAll('input[name="rsvpEvents"]:checked'))
+      .map(cb => cb.value);
+
+    if (checkedEvents.length === 0) {
+      alert('Please select at least one event you plan to attend.');
+      return;
+    }
+
+    const rsvpData = {
+      type: 'rsvp',
+      name: document.getElementById('rsvpName').value.trim(),
+      phone: document.getElementById('rsvpPhone').value.trim(),
+      guests: document.getElementById('rsvpGuests').value,
+      stay: document.getElementById('rsvpStay').value,
+      events: checkedEvents.join(', '),
+      arrival: document.getElementById('rsvpArrival').value,
+      departure: document.getElementById('rsvpDeparture').value,
+      notes: document.getElementById('rsvpNotes').value.trim()
+    };
+
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = 'Submitting RSVP...';
+    }
+
+    try {
+      await fetch(BLESSINGS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(rsvpData)
+      });
+
+      rsvpForm.reset();
+      if (btn) btn.innerText = '🎉 RSVP Confirmed! Thank You';
+    } catch (err) {
+      console.error('Failed to submit RSVP:', err);
+      if (btn) btn.innerText = '⚠️ Error — Try Again';
+    } finally {
+      setTimeout(() => {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = '✅ Confirm RSVP';
+        }
+      }, 3000);
+    }
+  });
+}
