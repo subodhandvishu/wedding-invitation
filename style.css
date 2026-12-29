@@ -312,7 +312,7 @@ body.envelope-locked {
   z-index: 2;
 }
 
-/* Ornate Royal Corner Scrollwork (Matches your reference frame) */
+/* Ornate Royal Corner Scrollwork */
 .hero-section::after {
   content: '';
   position: absolute;
@@ -364,25 +364,26 @@ body.envelope-locked {
   text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
 }
 
-/* Full Couple Names & Parents inside Hero */
+/* Full Couple Names & Parents stacked cleanly in center (matches PDF invite) */
 .hero-families-grid {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 24px;
+  gap: 6px;
   margin: 12px auto 22px;
 }
 
 .hero-family-card {
-  flex: 1 1 380px;
-  padding: 6px 12px;
+  width: 100%;
+  text-align: center;
+  padding: 2px 12px;
 }
 
-/* Single-Color Royal Plum Names with Fine Golden Outline */
+/* Single-Color Royal Plum Names with Fine Golden Outline & Great Vibes Font */
 .hero-couple-name {
-  font-family: var(--font-royal);
-  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+  font-family: 'Great Vibes', cursive !important;
+  font-size: clamp(2.6rem, 4.8vw, 2.9rem);
   font-weight: 400;
   line-height: 1.2;
   margin-bottom: 8px;
@@ -421,9 +422,11 @@ body.envelope-locked {
 .hero-family-divider {
   font-family: var(--font-royal);
   color: #9a742f;
-  font-size: 2.8rem;
+  font-size: 2.6rem;
   line-height: 1;
-  padding-bottom: 4px;
+  text-align: center;
+  width: 100%;
+  margin: 4px 0;
   filter: drop-shadow(0 2px 6px rgba(255, 252, 245, 0.95));
 }
 
@@ -435,16 +438,10 @@ body.envelope-locked {
     inset: 6px;
     background-size: 56px 56px;
   }
-  .hero-families-grid {
-    align-items: center;
-    gap: 8px;
-  }
   .hero-couple-name {
     white-space: normal;
   }
   .hero-family-divider {
-    width: 100%;
-    padding-bottom: 0;
     font-size: 2.2rem;
   }
 }
